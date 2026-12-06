@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서비스 소개 — 어서 ASOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+  :root{
+    --blue:#1f6bff; --blue-d:#0b3fb8; --navy:#0a2a6b; --sky:#e8f1ff; --sky2:#f4f8ff;
+    --ink:#0f1a33; --sub:#5b6785; --line:#dbe5f7; --yellow:#ffd84d;
+    --r:28px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .hl{background:var(--blue);color:#fff;padding:0 .18em;border-radius:6px}
+  .hl-soft{background:linear-gradient(transparent 55%,#cfe0ff 55%)}
+  .tag{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--blue);margin-bottom:14px}
+  .pain .tag,.safe .tag{display:block;text-align:center}
+
+  /* ---------- NAV ---------- */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #e5e7eb;transition:box-shadow .3s}
+  .nav.scrolled{box-shadow:0 6px 24px rgba(17,24,39,.06)}
+  .nav-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
+  .nav-links{display:flex;gap:40px}
+  .nav-links a{font-size:15px;font-weight:600;color:#4b5563;cursor:default;transition:color .2s}
+  .nav-links a:hover,.nav-links a.on:hover{color:var(--blue)}
+  .nav-brand{font-size:24px;font-weight:900;letter-spacing:-.04em;color:var(--ink);transition:color .2s}
+  .nav-brand:hover{color:var(--blue)}
+  .nav-brand{display:block;position:relative;line-height:0}.nav-brand img{height:26px;width:auto;display:block;transition:opacity .2s}.nav-brand img+img{position:absolute;inset:0;opacity:0}.nav-brand:hover img:first-child{opacity:0}.nav-brand:hover img+img{opacity:1}
+  .nav-r{display:flex;justify-content:flex-end;align-items:center}
+  .nav-cta{font-size:14px;font-weight:700;color:var(--blue);border:1.5px solid var(--blue);padding:9px 26px;border-radius:999px;cursor:pointer;transition:.2s}
+  .nav-cta:hover{background:var(--blue);color:#fff}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.02em}
+  .logo-mark{width:32px;height:32px;border-radius:10px;background:var(--blue);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900}
+  .logo small{font-size:12px;font-weight:700;color:var(--sub);margin-left:-4px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;border:0;cursor:pointer;transition:.2s;font-family:inherit}
+  .btn-ghost{background:#fff;color:var(--ink);box-shadow:0 4px 18px rgba(31,107,255,.12)}
+  .btn-blue{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(31,107,255,.35)}
+  .btn-blue:hover{background:var(--blue-d);transform:translateY(-1px)}
+  .btn-lg{font-size:16px;padding:16px 28px}
+  .nav-links a[href]{cursor:pointer}
+  .nav-links a.on{color:var(--ink)}
+
+  /* ---------- FOOTER (dark, grayscale) ---------- */
+  .site-foot{background:#111215;color:#d4d5d8;padding:130px 0 70px;margin-top:40px}
+  .ft-title{font-size:clamp(32px,4.6vw,66px);font-weight:800;letter-spacing:-.045em;line-height:1.22;color:#8a8c92}
+  .ft-title .ln{display:block;overflow:hidden;padding-bottom:.06em}
+  .ft-title .ln>span{display:inline-block}
+  .ft-title .ln.w{color:#fff}
+  .reveal-ready .ft-title .ln>span{transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.75,.2,1) var(--d,0s)}
+  .reveal-ready .ft-title .ln:nth-child(2)>span{--d:.15s}
+  .reveal-ready .ft-title .ln:nth-child(3)>span{--d:.3s}
+  .reveal-ready .ft-title.in .ln>span{transform:none}
+  .ft-btn{display:inline-flex;align-items:center;gap:14px;margin-top:64px;background:#fff;color:#111215;font-size:15px;font-weight:700;padding:17px 26px;border-radius:999px;transition:.25s}
+  .ft-btn:hover{background:#d4d5d8}
+  .ft-btn span{transition:transform .25s}
+  .ft-btn:hover span{transform:translateX(4px)}
+  .ft-line{border:0;border-top:1px solid #2a2b30;margin:96px 0 40px}
+  .ft-info{display:flex;justify-content:space-between;gap:40px}
+  .ft-brand .logo{background:none;box-shadow:none;padding:0;color:#fff}
+  .ft-brand .logo-mark{background:#fff;color:#111215}
+  .ft-brand .logo small{color:#8a8c92}
+  .ft-brand p{margin-top:28px;font-size:14px;line-height:1.75;color:#b4b6bb}
+  .ft-meta{width:380px;display:grid;gap:22px}
+  .ft-meta dt{font-size:12px;font-weight:600;color:#7d7f85;margin-bottom:8px}
+  .ft-meta dd{font-size:14px;line-height:1.75;color:#d4d5d8}
+  .ft-meta dd a{color:#d4d5d8}
+  .ft-meta dd a:hover{color:#fff}
+  .ft-links{display:flex;flex-wrap:wrap;gap:4px 16px}
+  .ft-copy{margin-top:64px;font-size:12px;color:#6b6d73}
+
+  /* ---------- S1: FULLSCREEN QUESTION ---------- */
+  .q-sec{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:140px 32px 100px;overflow:hidden;background:linear-gradient(180deg,#fff 0%,var(--sky2) 55%,#fff 100%)}
+  .q-sec::before,.q-sec::after{content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(40px)}
+  .q-sec::before{width:620px;height:620px;left:-180px;top:12%;background:radial-gradient(closest-side,rgba(31,107,255,.10),transparent)}
+  .q-sec::after{width:560px;height:560px;right:-160px;bottom:6%;background:radial-gradient(closest-side,rgba(10,42,107,.07),transparent)}
+  .q-in{position:relative;z-index:1}
+  .q-mark{display:block;width:34px;height:34px;margin:0 auto 56px}
+  .q-title{font-size:clamp(64px,10vw,150px);font-weight:900;letter-spacing:-.05em;line-height:.98;color:var(--ink)}
+  .q-title>span{display:block}
+  .q-title .ch{display:inline}
+  .q-title b{color:var(--blue);font-weight:900}
+  .q-sub{margin-top:64px;font-size:15px;font-weight:500;color:var(--sub)}
+  .q-body{margin-top:14px;font-size:clamp(18px,1.6vw,22px);font-weight:700;line-height:1.6;letter-spacing:-.02em;color:var(--ink)}
+  .tw-ready .q-title .ch{visibility:hidden}
+  .tw-ready .q-title .ch.on{visibility:visible}
+  .q-title .caret{display:inline-block;position:relative;width:0}
+  .q-title .caret::after{content:"";position:absolute;left:.02em;bottom:.12em;width:.06em;height:.78em;background:var(--blue);animation:caretBlink .8s steps(1) infinite}
+  @keyframes caretBlink{50%{opacity:0}}
+  .tw-ready .q-sub,.tw-ready .q-body{opacity:0;translate:0 14px;transition:opacity .9s ease,translate .9s cubic-bezier(.2,.7,.2,1)}
+  .tw-ready .q-body{transition-delay:.2s}
+  .tw-ready.typed .q-sub,.tw-ready.typed .q-body{opacity:1;translate:0 0}
+
+  /* ---------- S2: SPLIT SCREEN ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;min-height:680px}
+  .split-img{position:relative;overflow:hidden;background:var(--sky)}
+  .split-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center}
+  .split-txt{display:flex;flex-direction:column;justify-content:space-between;padding:64px 72px;background:linear-gradient(180deg,#fff,var(--sky2))}
+  .split-txt h2{font-size:clamp(40px,4.4vw,68px);font-weight:900;letter-spacing:-.05em;line-height:1.15;color:var(--ink)}
+  .split-txt .body{max-width:520px;display:grid;gap:22px;margin-top:48px}
+  .split-txt .body p{font-size:16px;line-height:1.85;color:var(--sub);font-weight:500}
+
+  /* ---------- S3: PAIN CAROUSEL ---------- */
+  .pain{padding:300px 0 280px;overflow:hidden}
+  .pain-title{text-align:center;font-size:clamp(34px,3.8vw,54px);font-weight:900;letter-spacing:-.05em;line-height:1.28;color:var(--ink)}
+  .pain-rail{margin-top:120px;padding:48px 0 8px;overflow:hidden}
+  .pain-track{display:flex;gap:24px;width:max-content;will-change:transform;transition:transform .85s cubic-bezier(.65,0,.35,1)}
+  .pain-track.nt{transition:none}
+  .pain-card{position:relative;flex:0 0 330px;height:330px;border-radius:var(--r);background:rgba(229,231,235,.3);border:1px solid transparent;padding:34px 32px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;translate:0 0;transition:translate .7s cubic-bezier(.2,.7,.2,1),box-shadow .7s,border-color .7s}
+  .pain-card::before{content:"";position:absolute;inset:0;background:var(--blue);opacity:0;transition:opacity .7s ease}
+  .pain-card>*{position:relative}
+  .pain-card svg{width:40px;height:40px;color:#111827;transition:color .7s}
+  .pain-card .lb{font-size:13px;font-weight:700;color:#9ca3af;letter-spacing:-.01em;transition:color .7s}
+  .pain-card p{margin-top:12px;font-size:18px;font-weight:700;line-height:1.6;letter-spacing:-.03em;color:#111827;transition:color .7s}
+  .pain-card.on{translate:0 -40px;border-color:transparent;box-shadow:0 24px 48px rgba(31,107,255,.28)}
+  .pain-card.on::before{opacity:1}
+  .pain-card.on svg{color:#fff}
+  .pain-card.on .lb{color:rgba(255,255,255,.75)}
+  .pain-card.on p{color:#fff}
+  .pain-track.nt .pain-card,.pain-track.nt .pain-card::before,.pain-track.nt .pain-card *{transition:none}
+  @media (prefers-reduced-motion:reduce){
+    .pain-card,.pain-card::before,.pain-card svg,.pain-card .lb,.pain-card p{transition:none}
+  }
+  .cost{max-width:880px;margin:160px auto 0;display:grid;gap:20px}
+  .cost-card{display:flex;align-items:center;justify-content:space-between;gap:32px;background:rgba(229,231,235,.3);border-radius:var(--r);padding:52px 60px}
+  .cost-card .lb{display:block;font-size:14px;font-weight:600;color:#6b7280}
+  .cost-card h3{margin-top:10px;font-size:clamp(20px,1.9vw,26px);font-weight:800;letter-spacing:-.04em;line-height:1.4;color:#111827}
+  .cost-num{flex:none;display:flex;align-items:baseline;gap:8px;font-size:24px;font-weight:800;letter-spacing:-.04em;color:#111827;white-space:nowrap}
+  .cost-num b{font-size:clamp(52px,5.6vw,78px);font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums;display:inline-block;text-align:right}
+
+  /* ---------- S4: SAFE FENCE ---------- */
+  .safe{padding:40px 0 220px}
+  .safe-title{text-align:center;font-size:clamp(34px,3.8vw,54px);font-weight:900;letter-spacing:-.05em;line-height:1.28;color:var(--ink)}
+  .safe-title b{color:var(--blue);font-weight:900}
+  .safe-box{margin-top:100px;background:var(--navy);border-radius:var(--r);padding:76px 72px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:56px}
+  .safe-item{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}
+  .safe-item .no{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;color:rgba(255,255,255,.45)}
+  .safe-item h3{margin-top:16px;font-size:clamp(19px,1.6vw,22px);font-weight:800;letter-spacing:-.04em;line-height:1.5;color:#fff}
+  .safe-item hr{border:0;border-top:1px dashed rgba(255,255,255,.25);margin:30px 0 26px}
+  .safe-item p{font-size:15px;font-weight:500;line-height:1.8;color:rgba(255,255,255,.7)}
+
+  /* ---------- S5: CTA BAND ---------- */
+  .cta-band{position:relative;overflow:hidden;padding:110px 32px;text-align:center;background:linear-gradient(90deg,var(--sky) 0%,var(--sky2) 100%)}
+  .cta-band h2{font-size:clamp(26px,2.6vw,38px);font-weight:800;letter-spacing:-.045em;line-height:1.4;color:var(--ink)}
+  .cta-band .btn{margin-top:36px}
+  .cta-band+.site-foot{margin-top:0}
+  .cta-band>h2,.cta-band>.btn,.cta-band>.tag{position:relative;z-index:1}
+  .cta-icons{position:absolute;inset:0;pointer-events:none}
+  .ci{position:absolute;filter:drop-shadow(0 18px 24px rgba(10,42,107,.22));animation:ciFloat var(--t,6s) ease-in-out var(--dl,0s) infinite alternate}
+  .ci-shield{width:360px;left:2%;top:-32%;--r0:-12deg;--r1:-6deg;--t:7s}
+  .ci-doc{width:170px;left:23%;bottom:8%;--r0:-10deg;--r1:-2deg;--t:5.5s;--dl:-2s}
+  .ci-steth{width:380px;right:3%;bottom:-42%;--r0:8deg;--r1:14deg;--t:7.5s;--dl:-3s}
+  .ci-mini{width:96px;right:26%;top:6%;--r0:14deg;--r1:22deg;--t:5s;--dl:-1s;filter:blur(2px) drop-shadow(0 18px 24px rgba(10,42,107,.2))}
+  @keyframes ciFloat{from{transform:translateY(0) rotate(var(--r0))}to{transform:translateY(-22px) rotate(var(--r1))}}
+  @media (prefers-reduced-motion:reduce){.ci{animation:none;transform:rotate(var(--r0))}}
+
+  @media (max-width:1000px){
+    .nav-links{gap:22px}
+    .split{grid-template-columns:1fr}
+    .split-img{min-height:60vh}
+    .split-txt{padding:80px 32px}
+    .ft-info{flex-direction:column}
+    .ft-meta{width:auto}
+    .safe-box{grid-template-columns:1fr;row-gap:48px;padding:56px 40px}
+    .safe-item{display:block}
+    .ci-shield{width:220px;left:-4%;top:-20%}.ci-steth{width:230px;right:-4%;bottom:-30%}.ci-doc,.ci-mini{display:none}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 20px}
+    .nav-links{display:none}
+    .pain{padding:190px 0 170px}
+    .pain-rail{margin-top:80px}
+    .pain-card{flex-basis:270px;height:290px;padding:28px 26px}
+    .pain-card p{font-size:16px}
+    .cost{margin-top:100px}
+    .cost-card{flex-direction:column;align-items:flex-start;gap:20px;padding:36px 28px}
+    .safe{padding:20px 0 150px}
+    .safe-box{margin-top:64px;padding:44px 28px}
+    .cta-icons{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="service.html" class="on" aria-current="page">서비스 소개</a>
+      <a href="about.html">회사 소개</a>
+      <a href="support.html">고객지원</a>
+    </nav>
+    <a href="index.html" class="nav-brand" aria-label="ASOR"><img src="img/logo.webp" alt="ASOR"><img src="img/logo-hover.webp" alt="" aria-hidden="true"></a>
+    <div class="nav-r">
+      <a href="subscribe.html" class="nav-cta">구독하기</a>
+    </div>
+  </div>
+</header>
+<script src="nav-drawer.js"></script>
+<script>
+(()=>{const n=document.querySelector('.nav');const f=()=>n.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',f,{passive:true});f();})();
+</script>
+
+<!-- ============ S1: QUESTION ============ -->
+<section class="q-sec">
+  <div class="q-in">
+    <svg class="q-mark" viewBox="0 0 34 34" aria-hidden="true"><g stroke="#1f6bff" stroke-width="3.4" stroke-linecap="round"><path d="M17 3v28"/><path d="M4.9 10l24.2 14"/><path d="M4.9 24l24.2-14"/></g></svg>
+    <h1 class="q-title"><span><b>AS</b>SIST</span><span><b>O</b>U<b>R</b></span></h1>
+    <p class="q-sub">저희는 하나의 질문에서 시작했어요.</p>
+    <p class="q-body">1인 작가들을 보호하기 위한 최소한의 울타리가 있다면<br>착취를 멈출 수 있지 않을까?</p>
+  </div>
+</section>
+
+<script>
+(()=>{const sec=document.querySelector('.q-sec'),h=sec&&sec.querySelector('.q-title');
+if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();[...c.textContent].forEach(t=>{if(!t.trim())return;const s=document.createElement('span');s.className='ch';s.textContent=t;f.append(s)});c.replaceWith(f)}else walk(c)})};
+walk(h);sec.classList.add('tw-ready');
+const chs=[...h.querySelectorAll('.ch')],caret=document.createElement('span');caret.className='caret';caret.setAttribute('aria-hidden','true');
+let i=0;h.querySelector('.ch').before(caret);
+const step=()=>{if(i<chs.length){chs[i].classList.add('on');chs[i].after(caret);i++;setTimeout(step,i===6?320:130)}else{setTimeout(()=>{caret.remove();sec.classList.add('typed')},500)}};
+setTimeout(step,450);})();
+</script>
+
+<!-- ============ S2: SPLIT ============ -->
+<section class="split">
+  <div class="split-img">
+    <img src="https://images.unsplash.com/photo-1580894908361-967195033215?w=1600&q=80" alt="책상에 앉아 모니터를 보며 일하는 사람">
+  </div>
+  <div class="split-txt">
+    <div><span class="tag">OUR STORY</span>
+    <h2>노동자의 편의를<br>위한 서비스</h2></div>
+    <div class="body">
+      <p>프리랜서 웹툰 작가들은 제도의 그레이존에서 보호받지 못한 채<br>착취에 가까운 노동을 이어가고 있어요.</p>
+      <p>또, 이러한 과로 탓에 업무 외 상황(세무, 복지 신청, 서류 처리 등)에<br>시간을 할애하기 어려운 문제를 겪고 있으며</p>
+      <p>이로 인해 장기적으로 발생하는 문제의 리스크가 매우 커요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S3: PAIN CAROUSEL ============ -->
+<section class="pain">
+  <div class="wrap">
+    <span class="tag">REALITY</span>
+    <h2 class="pain-title">시장이 커질수록,<br>개인의 고통은 늘었어요.</h2>
+  </div>
+  <div class="pain-rail">
+    <div class="pain-track">
+      <article class="pain-card">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 27a7 7 0 0 1-1-13.9A9 9 0 0 1 28.5 12 6.5 6.5 0 0 1 28 25H12z"/><path d="M15 31l-1 3M21 31l-1 3M27 31l-1 3"/></svg>
+        <div><span class="lb">우울증</span><p>웹툰 작가 중 일반인의 11.9배인 28.7%가 우울증을 앓고 있어요.</p></div>
+      </article>
+      <article class="pain-card">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 33S6 25 6 15.5A7 7 0 0 1 20 12a7 7 0 0 1 14 3.5C34 25 20 33 20 33z"/><path d="M21 13l-3 6 4 2-3 6"/></svg>
+        <div><span class="lb">극단적 선택</span><p>그 중 17.3%는 극단적인 선택을 고려 했어요.</p></div>
+      </article>
+      <article class="pain-card">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="11" width="28" height="22" rx="4"/><path d="M15 11V8a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3M20 17v10M15 22h10"/></svg>
+        <div><span class="lb">직업성 질환</span><p>웹툰 작가는 근골격계질환과 방광염, 위장질환, 안과질환 등 다양한 질병의 발병률이 매우 높아요.</p></div>
+      </article>
+      <article class="pain-card">
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 5H11a3 3 0 0 0-3 3v24a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3V13z"/><path d="M24 5v8h8M20 18v7M20 29.5v.5"/></svg>
+        <div><span class="lb">불공정 계약</span><p>플랫폼 및 유통 스튜디오 중심의 불공정 계약에 무방비하게 노출 돼요.</p></div>
+      </article>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="cost">
+      <div class="cost-card">
+        <div><span class="lb">개인사업자 기준</span><h3>세금 신고를 위한<br>세무사 고용 비용</h3></div>
+        <p class="cost-num">최대 <b data-count="80">80</b>만원</p>
+      </div>
+      <div class="cost-card">
+        <div><span class="lb">표준 계약서 1장 기준</span><h3>계약서 검토를 위한<br>변호사 고용 비용</h3></div>
+        <p class="cost-num">평균 <b data-count="20">20</b>만원</p>
+      </div>
+      <div class="cost-card">
+        <div><span class="lb">경기도정신건강복지센터 집계</span><h3>정신과 초진<br>대기 기간</h3></div>
+        <p class="cost-num">평균 <b data-count="2">2</b>개월 이상</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(()=>{const nums=[...document.querySelectorAll('.cost-num b[data-count]')];
+if(!nums.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+nums.forEach(b=>{b.style.minWidth=b.dataset.count.length+'ch';b.textContent='0'});
+const run=b=>{const to=+b.dataset.count,dur=1600,t0=performance.now();
+  const f=t=>{const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3);b.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){run(e.target);io.unobserve(e.target)}}),{threshold:.6});
+nums.forEach(b=>io.observe(b));})();
+</script>
+
+<script>
+(()=>{const rail=document.querySelector('.pain-rail'),track=rail&&rail.querySelector('.pain-track');if(!track)return;
+const base=[...track.children],n=base.length;
+for(let k=0;k<4;k++)base.forEach(c=>{const m=c.cloneNode(true);m.setAttribute('aria-hidden','true');track.append(m)});
+const cards=[...track.children],reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let i=n+1,vis=false,busy=false;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const place=()=>{const c=cards[i];track.style.transform=`translate3d(${rail.clientWidth/2-(c.offsetLeft+c.offsetWidth/2)}px,0,0)`};
+const jump=fn=>{track.classList.add('nt');fn();track.offsetWidth;track.classList.remove('nt')};
+jump(place);cards[i].classList.add('on');
+addEventListener('resize',()=>jump(place));
+if(reduce)return;
+const cycle=async()=>{if(busy)return;busy=true;
+  while(vis){await wait(1800);if(!vis)break;
+    cards[i].classList.remove('on');await wait(700);
+    i++;place();await wait(850);
+    if(i>=n*2){i-=n;jump(place)}
+    cards[i].classList.add('on');await wait(700)}
+  busy=false};
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)cycle()}).observe(rail);})();
+</script>
+
+<!-- ============ S4: SAFE FENCE ============ -->
+<section class="safe">
+  <div class="wrap">
+    <span class="tag">OUR SOLUTION</span>
+    <h2 class="safe-title">그래서 어서가<br><b>안전한 울타리</b>를 만들었어요!</h2>
+    <div class="safe-box">
+      <div class="safe-item">
+        <span class="no">01</span>
+        <h3>대기 없는 정신과 초진 시스템으로<br>치료 골든타임 확보</h3>
+        <hr>
+        <p>전국의 정신과 약 120곳과 제휴를 맺어 어서의 이용자만 예약할 수 있는 시간을 확보했어요. 추후 재활, 신경, 정형외과 등 다양한 분야로 확대될 예정이예요.</p>
+      </div>
+      <div class="safe-item">
+        <span class="no">02</span>
+        <h3>세무 보조 및 계약서 검토를<br>합리적인 가격에</h3>
+        <hr>
+        <p>전문 인력을 기업 차원에서 고용하여 이용 단가를 줄이고 접근성을 낮췄어요. 이제 법적인 문제에 휘말리지 않고 작업에 집중할 수 있어요.</p>
+      </div>
+      <div class="safe-item">
+        <span class="no">03</span>
+        <h3>쾌적한 공유 오피스에서<br>이뤄지는 만남</h3>
+        <hr>
+        <p>작업 환경의 장비와 청결 문제로 건강에 이상이 생긴 작가들도 많아요. 또한 사회와 단절되어 소통에 어려움을 겪기도 해요. 공유 오피스는 이러한 문제를 해결하고자 기획 됐어요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ S5: CTA BAND ============ -->
+<section class="cta-band">
+  <div class="cta-icons" aria-hidden="true">
+    <img class="ci ci-shield" src="img/ico-shield.webp" alt="">
+    <img class="ci ci-doc" src="img/ico-contract.webp" alt="">
+    <img class="ci ci-steth" src="img/ico-stethoscope.webp" alt="">
+    <img class="ci ci-mini" src="img/ico-shield.webp" alt="">
+  </div>
+  <span class="tag">SUBSCRIBE</span>
+  <h2>지금 어서를 구독하고<br>작업에만 집중할 수 있는 울타리를 경험해 보세요!</h2>
+  <a href="subscribe.html" class="btn btn-blue btn-lg">구독하기</a>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-foot">
+  <div class="wrap">
+    <h2 class="ft-title">
+      <span class="ln"><span>작가님의 다음 화가 더 편해지도록,</span></span>
+      <span class="ln"><span>웹툰 작가 전용 케어 구독</span></span>
+      <span class="ln w"><span>ASOR.</span></span>
+    </h2>
+    <a href="subscribe.html" class="ft-btn">구독 시작하기 <span aria-hidden="true">→</span></a>
+
+    <hr class="ft-line">
+
+    <div class="ft-info">
+      <div class="ft-brand">
+        <a href="index.html" class="logo"><span class="logo-mark">AS</span>어서 <small>ASOR</small></a>
+        <p>주식회사 어서<br>Care subscription for webtoon creators</p>
+      </div>
+      <dl class="ft-meta">
+        <div><dt>주소</dt><dd>서울특별시 노원구 화랑로 815</dd></div>
+        <div><dt>연락처</dt><dd>E. you_stem1022@naver.com<br>사업자등록번호 000-00-00000 · 대표 윤혜원</dd></div>
+        <div><dt>안내</dt><dd class="ft-links"><a href="support.html">고객센터</a><a href="mailto:you_stem1022@naver.com">제휴 문의</a></dd></div>
+      </dl>
+    </div>
+    <p class="ft-copy">© 2026 ASOR Inc. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

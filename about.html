@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회사 소개 — 어서 ASOR</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+  :root{
+    --blue:#1f6bff; --blue-d:#0b3fb8; --navy:#0a2a6b; --sky:#e8f1ff; --sky2:#f4f8ff;
+    --ink:#0f1a33; --sub:#5b6785; --line:#dbe5f7; --yellow:#ffd84d;
+    --r:28px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+  .hl{background:var(--blue);color:#fff;padding:0 .18em;border-radius:6px}
+  .hl-soft{background:linear-gradient(transparent 55%,#cfe0ff 55%)}
+  .tag{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--blue);margin-bottom:14px}
+
+  /* ---------- NAV ---------- */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #e5e7eb;transition:box-shadow .3s}
+  .nav.scrolled{box-shadow:0 6px 24px rgba(17,24,39,.06)}
+  .nav-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
+  .nav-links{display:flex;gap:40px}
+  .nav-links a{font-size:15px;font-weight:600;color:#4b5563;cursor:default;transition:color .2s}
+  .nav-links a:hover,.nav-links a.on:hover{color:var(--blue)}
+  .nav-brand{font-size:24px;font-weight:900;letter-spacing:-.04em;color:var(--ink);transition:color .2s}
+  .nav-brand:hover{color:var(--blue)}
+  .nav-brand{display:block;position:relative;line-height:0}.nav-brand img{height:26px;width:auto;display:block;transition:opacity .2s}.nav-brand img+img{position:absolute;inset:0;opacity:0}.nav-brand:hover img:first-child{opacity:0}.nav-brand:hover img+img{opacity:1}
+  .nav-r{display:flex;justify-content:flex-end;align-items:center}
+  .nav-cta{font-size:14px;font-weight:700;color:var(--blue);border:1.5px solid var(--blue);padding:9px 26px;border-radius:999px;cursor:pointer;transition:.2s}
+  .nav-cta:hover{background:var(--blue);color:#fff}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.02em}
+  .logo-mark{width:32px;height:32px;border-radius:10px;background:var(--blue);display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900}
+  .logo small{font-size:12px;font-weight:700;color:var(--sub);margin-left:-4px}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;border:0;cursor:pointer;transition:.2s;font-family:inherit}
+  .btn-ghost{background:#fff;color:var(--ink);box-shadow:0 4px 18px rgba(31,107,255,.12)}
+  .btn-blue{background:var(--blue);color:#fff;box-shadow:0 8px 20px rgba(31,107,255,.35)}
+  .btn-blue:hover{background:var(--blue-d);transform:translateY(-1px)}
+  .btn-lg{font-size:16px;padding:16px 28px}
+  .nav-links a[href]{cursor:pointer}
+  .nav-links a.on{color:var(--ink)}
+
+  /* ---------- FOOTER (dark, grayscale) ---------- */
+  .site-foot{background:#111215;color:#d4d5d8;padding:130px 0 70px;margin-top:40px}
+  .ft-title{font-size:clamp(32px,4.6vw,66px);font-weight:800;letter-spacing:-.045em;line-height:1.22;color:#8a8c92}
+  .ft-title .ln{display:block;overflow:hidden;padding-bottom:.06em}
+  .ft-title .ln>span{display:inline-block}
+  .ft-title .ln.w{color:#fff}
+  .reveal-ready .ft-title .ln>span{transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.75,.2,1) var(--d,0s)}
+  .reveal-ready .ft-title .ln:nth-child(2)>span{--d:.15s}
+  .reveal-ready .ft-title .ln:nth-child(3)>span{--d:.3s}
+  .reveal-ready .ft-title.in .ln>span{transform:none}
+  .ft-btn{display:inline-flex;align-items:center;gap:14px;margin-top:64px;background:#fff;color:#111215;font-size:15px;font-weight:700;padding:17px 26px;border-radius:999px;transition:.25s}
+  .ft-btn:hover{background:#d4d5d8}
+  .ft-btn span{transition:transform .25s}
+  .ft-btn:hover span{transform:translateX(4px)}
+  .ft-line{border:0;border-top:1px solid #2a2b30;margin:96px 0 40px}
+  .ft-info{display:flex;justify-content:space-between;gap:40px}
+  .ft-brand .logo{background:none;box-shadow:none;padding:0;color:#fff}
+  .ft-brand .logo-mark{background:#fff;color:#111215}
+  .ft-brand .logo small{color:#8a8c92}
+  .ft-brand p{margin-top:28px;font-size:14px;line-height:1.75;color:#b4b6bb}
+  .ft-meta{width:380px;display:grid;gap:22px}
+  .ft-meta dt{font-size:12px;font-weight:600;color:#7d7f85;margin-bottom:8px}
+  .ft-meta dd{font-size:14px;line-height:1.75;color:#d4d5d8}
+  .ft-meta dd a{color:#d4d5d8}
+  .ft-meta dd a:hover{color:#fff}
+  .ft-links{display:flex;flex-wrap:wrap;gap:4px 16px}
+  .ft-copy{margin-top:64px;font-size:12px;color:#6b6d73}
+
+
+  /* ---------- ABOUT ---------- */
+  .page-head{padding:200px 0 80px;text-align:center}
+  .page-head h1{font-size:clamp(40px,4.6vw,64px);font-weight:900;letter-spacing:-.05em;line-height:1.2;color:var(--ink)}
+  .page-head p{margin-top:22px;font-size:17px;font-weight:500;line-height:1.7;color:var(--sub)}
+
+  /* 비주얼: 흰 배경 → 연한 배경 경계에 걸친 큰 카드 */
+  .ab-visual{background:linear-gradient(#fff 50%,#f3f4f6 50%)}
+  .ab-card{position:relative;height:520px;border-radius:var(--r);overflow:hidden;background:linear-gradient(0deg,rgba(10,42,107,.85),rgba(10,42,107,.15) 70%),url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=2000&q=80&auto=format&fit=crop") center/cover,var(--navy);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:56px 64px;box-shadow:0 30px 70px rgba(10,42,107,.22)}
+  .ab-card .tag{color:var(--sky);opacity:.85}
+  .ab-card h2{font-size:clamp(30px,3.4vw,46px);font-weight:900;letter-spacing:-.05em;line-height:1.25}
+  .ab-card .mark{position:absolute;top:30px;left:56px;font-size:clamp(120px,15vw,220px);font-weight:900;letter-spacing:-.06em;line-height:1;color:rgba(255,255,255,.08);pointer-events:none}
+
+  /* 회사 정보 */
+  .ab-info{background:#f3f4f6;padding:160px 0 170px}
+  .ab-head{text-align:center;margin-bottom:72px}
+  .ab-head h2{font-size:clamp(30px,3.4vw,44px);line-height:1.3;letter-spacing:-.04em;font-weight:800}
+  .ab-head p{margin-top:18px;font-size:16px;line-height:1.75;color:var(--sub)}
+  .ab-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:72px;align-items:center}
+  .ab-table{border-top:2px solid #111827}
+  .ab-table div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:22px 12px;border-bottom:1px solid #e5e7eb;font-size:15px;line-height:1.6}
+  .ab-table dt{font-weight:800;color:#111827}
+  .ab-table dd{color:#6b7280}
+  .ab-art{position:relative;height:440px;border-radius:var(--r);background:url("https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=80&auto=format&fit=crop") center/cover,var(--line);box-shadow:0 20px 50px rgba(31,107,255,.08);overflow:hidden}
+
+  /* 문의 안내 */
+  .ab-contact{padding:200px 0 100px;background:#111215}
+  .ct-box{border:1px solid #2a2b30;display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;background:#16171b;border-radius:var(--r);padding:72px 64px;color:#fff;overflow:hidden;position:relative}
+  .ct-box::before{content:"";position:absolute;inset:auto -10% -60% 30%;height:120%;border-radius:50%;background:radial-gradient(closest-side,rgba(31,107,255,.28),transparent);pointer-events:none}
+  .ct-txt{position:relative}
+  .ct-txt h2{font-size:clamp(30px,3.2vw,42px);font-weight:900;letter-spacing:-.05em;line-height:1.3}
+  .ct-txt h2 em{font-style:normal;color:var(--blue)}
+  .ct-txt p{margin-top:20px;font-size:15px;line-height:1.75;color:#9ca3af}
+  .ct-list{position:relative;display:grid;gap:12px}
+  .ct-item{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 26px;border-radius:18px;border:1px solid #2a2b30;background:#111215;transition:background .25s,border-color .25s,transform .25s}
+  .ct-item:hover{border-color:#6b7280;transform:translateY(-2px)}
+  .ct-item.main{background:var(--blue);border-color:var(--blue)}
+  .ct-item.main:hover{background:var(--blue-d);border-color:var(--blue-d)}
+  .ct-item b{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em}
+  .ct-item small{display:block;margin-top:6px;font-size:13px;color:#9ca3af}
+  .ct-item.main small{color:var(--sky)}
+  .ct-ic{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08)}
+  .ct-ic svg{width:20px;height:20px}
+  .ab-contact~.site-foot{margin-top:0}
+
+  /* 등장 모션 */
+  .reveal-ready .rv{opacity:0;translate:0 40px;transition:opacity .9s ease var(--d,0s),translate .9s cubic-bezier(.2,.75,.2,1) var(--d,0s)}
+  .reveal-ready .in .rv,.reveal-ready .rv.in{opacity:1;translate:none}
+  @media (prefers-reduced-motion:reduce){.reveal-ready .rv{opacity:1;translate:none;transition:none}}
+
+  @media (max-width:1000px){
+    .nav-links{gap:22px}
+    .ft-info{flex-direction:column}
+    .ft-meta{width:auto}
+    .ab-grid,.ct-box{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 20px}
+    .nav-links{display:none}
+    .page-head{padding:150px 0 48px}
+    .ab-card{height:420px;padding:36px 28px}
+    .ab-card .mark{left:24px}
+    .ab-info{padding:110px 0}
+    .ab-table div{grid-template-columns:90px 1fr;padding:18px 6px}
+    .ct-box{padding:44px 24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-in">
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="service.html">서비스 소개</a>
+      <a href="about.html" class="on" aria-current="page">회사 소개</a>
+      <a href="support.html">고객지원</a>
+    </nav>
+    <a href="index.html" class="nav-brand" aria-label="ASOR"><img src="img/logo.webp" alt="ASOR"><img src="img/logo-hover.webp" alt="" aria-hidden="true"></a>
+    <div class="nav-r">
+      <a href="subscribe.html" class="nav-cta">구독하기</a>
+    </div>
+  </div>
+</header>
+<script src="nav-drawer.js"></script>
+<script>
+(()=>{const n=document.querySelector('.nav');const f=()=>n.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',f,{passive:true});f();})();
+</script>
+
+<!-- ============ PAGE HEAD ============ -->
+<section class="page-head">
+  <div class="wrap">
+    <span class="tag">ABOUT ASOR</span>
+    <h1>회사 소개</h1>
+    <p>소비자와 기업이 아닌 노동자를 위해 만들어진 어서는<br>여러분을 보호할 거예요.</p>
+  </div>
+</section>
+
+<!-- ============ VISUAL ============ -->
+<section class="ab-visual">
+  <div class="wrap">
+    <div class="ab-card">
+      <span class="mark" aria-hidden="true">ASOR</span>
+      <span class="tag">OUR MISSION</span>
+      <h2>작가의 다음 화를 지키는<br>가장 든든한 울타리</h2>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPANY INFO ============ -->
+<section class="ab-info">
+  <div class="wrap">
+    <div class="ab-head rv">
+      <span class="tag">ASOR</span>
+      <h2>ASSIST OUR, ASOR</h2>
+      <p>더 이상 혼자 힘들어하지 마세요.<br>작가님들의 삶을 A/S 할게요.</p>
+    </div>
+    <div class="ab-grid">
+      <dl class="ab-table rv" style="--d:.15s">
+        <div><dt>회사명</dt><dd>주식회사 어서 (ASOR Inc.)</dd></div>
+        <div><dt>대표이사</dt><dd>윤혜원</dd></div>
+        <div><dt>설립일</dt><dd>2025년 12월 13일</dd></div>
+        <div><dt>사업분야</dt><dd>웹툰 작가 전용 케어 구독 서비스 (의료 예약 · 세무 · 계약 검토 · 공유 오피스)</dd></div>
+        <div><dt>사업자번호</dt><dd>000-00-00000</dd></div>
+        <div><dt>주소</dt><dd>서울특별시 노원구 화랑로 815</dd></div>
+        <div><dt>이메일</dt><dd>you_stem1022@naver.com</dd></div>
+      </dl>
+      <div class="ab-art rv" style="--d:.3s" aria-hidden="true">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="ab-contact">
+  <div class="wrap">
+    <div class="ct-box rv">
+      <div class="ct-txt">
+        <span class="tag">CONTACT</span>
+        <h2>빠른 <em>FAQ 확인</em>부터<br>상세한 <em>1:1 문의</em>까지</h2>
+        <p>편한 방법으로 문의하세요.<br>작가님의 상황에 맞는 구독 플랜을 안내해 드려요.</p>
+      </div>
+      <div class="ct-list">
+        <a href="inquiry-write.html" class="ct-item main">
+          <span><b>1:1 문의 남기기</b><small>로그인 없이 이름과 비밀번호만으로 작성</small></span>
+          <span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        </a>
+        <a href="support.html#faq" class="ct-item">
+          <span><b>자주 묻는 질문</b><small>구독 · 의료 예약 · 세무 · 공유 오피스</small></span>
+          <span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17h.01"/></svg></span>
+        </a>
+        <a href="mailto:you_stem1022@naver.com" class="ct-item">
+          <span><b>이메일 문의</b><small>you_stem1022@naver.com</small></span>
+          <span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+document.body.classList.add('reveal-ready');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.rv,.ft-title').forEach(el=>io.observe(el)));})();
+</script>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-foot">
+  <div class="wrap">
+    <h2 class="ft-title">
+      <span class="ln"><span>작가님의 다음 화가 더 편해지도록,</span></span>
+      <span class="ln"><span>웹툰 작가 전용 케어 구독</span></span>
+      <span class="ln w"><span>ASOR.</span></span>
+    </h2>
+    <a href="subscribe.html" class="ft-btn">구독 시작하기 <span aria-hidden="true">→</span></a>
+
+    <hr class="ft-line">
+
+    <div class="ft-info">
+      <div class="ft-brand">
+        <a href="index.html" class="logo"><span class="logo-mark">AS</span>어서 <small>ASOR</small></a>
+        <p>주식회사 어서<br>Care subscription for webtoon creators</p>
+      </div>
+      <dl class="ft-meta">
+        <div><dt>주소</dt><dd>서울특별시 노원구 화랑로 815</dd></div>
+        <div><dt>연락처</dt><dd>E. you_stem1022@naver.com<br>사업자등록번호 000-00-00000 · 대표 윤혜원</dd></div>
+        <div><dt>안내</dt><dd class="ft-links"><a href="support.html">고객센터</a><a href="mailto:you_stem1022@naver.com">제휴 문의</a></dd></div>
+      </dl>
+    </div>
+    <p class="ft-copy">© 2026 ASOR Inc. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
